@@ -9,9 +9,9 @@ const URL_API_LOGIN = "https://script.google.com/macros/s/AKfycbwxCNM7-XWJm2btht
 // ==========================================
 // INICIALIZAÇÃO
 // ==========================================
-window.onload = function() {
-    carregarTema(); 
-    
+window.onload = function () {
+    carregarTema();
+
     if (sessionStorage.getItem("sessaoAtiva") === "true") {
         liberarPortal(sessionStorage.getItem("nomeUsuario"));
     }
@@ -23,13 +23,13 @@ window.onload = function() {
 function toggleSenha() {
     const inputSenha = document.getElementById('loginPass');
     const iconeOlho = document.getElementById('icone-olho');
-    
+
     if (inputSenha.type === 'password') {
         inputSenha.type = 'text';
-        iconeOlho.innerText = 'visibility_off'; 
+        iconeOlho.innerText = 'visibility_off';
     } else {
         inputSenha.type = 'password';
-        iconeOlho.innerText = 'visibility'; 
+        iconeOlho.innerText = 'visibility';
     }
 }
 
@@ -37,8 +37,8 @@ async function fazerLogin(e) {
     e.preventDefault();
     const btn = document.getElementById('btnLogin');
     const err = document.getElementById('login-error');
-    
-    btn.innerHTML = "Verificando..."; 
+
+    btn.innerHTML = "Verificando...";
     btn.disabled = true;
     err.style.display = "none";
 
@@ -64,8 +64,8 @@ async function fazerLogin(e) {
         err.innerText = "⚠️ Erro de conexão com o servidor de acessos.";
         err.style.display = "block";
     }
-    
-    btn.innerHTML = "Entrar"; 
+
+    btn.innerHTML = "Entrar";
     btn.disabled = false;
 }
 
@@ -73,16 +73,16 @@ function liberarPortal(nome) {
     document.getElementById('login-wrapper').style.display = 'none';
     document.getElementById('portal-wrapper').style.display = 'flex';
     document.getElementById('nomeUsuarioDisplay').innerText = nome;
-    
+
     mudarAba('dashboard');
 }
 
 function sair() {
     sessionStorage.clear();
-    
+
     document.getElementById('portal-wrapper').style.display = 'none';
     document.getElementById('login-wrapper').style.display = 'flex';
-    
+
     document.getElementById('loginPass').value = "";
     document.getElementById('loginPass').type = "password";
     document.getElementById('icone-olho').innerText = 'visibility';
@@ -109,21 +109,21 @@ function mudarAba(abaId) {
         const view = document.getElementById('view-dashboard');
         view.style.display = 'block';
         setTimeout(() => view.classList.add('active'), 10);
-        
+
         document.getElementById('topbar-title').innerText = "Dashboard";
         document.querySelector('.menu-item:nth-child(1)').classList.add('active');
-        
+
         // Limpa o Iframe caso volte para a Home
         document.getElementById('frame-sistema').src = "";
-        
+
     } else if (abaId === 'configuracoes') {
         const view = document.getElementById('view-configuracoes');
         view.style.display = 'block';
         setTimeout(() => view.classList.add('active'), 10);
-        
+
         document.getElementById('topbar-title').innerText = "Configurações";
         document.querySelector('.menu-item:last-child').classList.add('active');
-        
+
         document.getElementById('frame-sistema').src = "";
     }
 }
@@ -139,16 +139,16 @@ function abrirModulo(urlDestino, titulo, elementoClicado) {
     } else {
         // DESKTOP: Usa o Iframe e mantém a barra lateral
         limparAtivos();
-        
+
         // Ativa o botão clicado
         elementoClicado.classList.add('active');
         document.getElementById('topbar-title').innerText = titulo;
-        
+
         // Mostra o Iframe e carrega a URL
         const viewIframe = document.getElementById('view-iframe');
         viewIframe.style.display = 'block';
         setTimeout(() => viewIframe.classList.add('active'), 10);
-        
+
         // CORREÇÃO: Garante que o GitHub Pages resolve o caminho corretamente
         const baseUrl = window.location.href.split('index.html')[0];
         document.getElementById('frame-sistema').src = baseUrl + urlDestino;
